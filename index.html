@@ -466,3 +466,127 @@
         </div>
         <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </a>
+
+    </section>
+
+    <div class="actions">
+      <button id="share-btn" class="share-btn" type="button">Share / Copy page link</button>
+    </div>
+
+    <footer>Toc H Public School &bull; Batch of 2004 &bull; Kochi</footer>
+  </main>
+
+  <script>
+    // 1. Reunion hub links — leave blank to display a "Soon" badge until ready.
+    const LINKS = {
+      photos:   "", // Google Photos shared album (https://photos.app.goo.gl/...)
+      kwikpic:  "", // Kwikpic album link (https://kwikpic.in/...)
+      whatsapp: ""  // WhatsApp group invite (https://chat.whatsapp.com/...)
+    };
+
+    // 2. Local image filenames inside your GitHub "images/" folder (lowercase, no spaces).
+    const MEDIA = {
+      tochLogo:  "images/toch-logo.png", // Header crest + Toc H Official Website card
+      osatLogo:  "images/osat-logo.png", // OSAT Instagram & Facebook cards
+      bannerUrl: ""                      // Optional wide banner image (e.g., "images/reunion-banner.jpg")
+    };
+
+    // Wire up Reunion Hub cards
+    [
+      ["link-photos", LINKS.photos],
+      ["link-kwikpic", LINKS.kwikpic],
+      ["link-whatsapp", LINKS.whatsapp]
+    ].forEach(([id, url]) => {
+      const card = document.getElementById(id);
+      const badge = card.querySelector(".badge-soon");
+      const trimmed = (url || "").trim();
+      if (trimmed) {
+        card.href = trimmed;
+        badge.hidden = true;
+      } else {
+        card.removeAttribute("href");
+        card.setAttribute("aria-disabled", "true");
+        card.classList.add("disabled");
+        badge.hidden = false;
+      }
+    });
+
+    // Header Toc H logo (falls back to built-in '04 SVG crest if missing)
+    const tochPath = (MEDIA.tochLogo || "").trim();
+    if (tochPath) {
+      const crestFrame = document.getElementById("crest-frame");
+      const heroImg = document.getElementById("hero-logo-img");
+      const heroFallback = document.getElementById("hero-logo-fallback");
+      heroImg.onload = () => {
+        heroImg.hidden = false;
+        crestFrame.classList.add("has-img");
+        heroFallback.style.display = "none";
+      };
+      heroImg.onerror = () => {
+        heroImg.hidden = true;
+        crestFrame.classList.remove("has-img");
+        heroFallback.style.display = "";
+      };
+      heroImg.src = tochPath;
+    }
+
+    // Card logo slots (with automatic fallback to vector icons)
+    function bindCardLogo(wrap, src) {
+      const clean = (src || "").trim();
+      if (!clean) return;
+      const img = wrap.querySelector(".card-logo-img");
+      const fallback = wrap.querySelector(".fallback-icon");
+      const dot = wrap.querySelector(".platform-dot");
+      if (!img) return;
+      img.onload = () => {
+        img.hidden = false;
+        wrap.classList.add("has-logo");
+        if (fallback) fallback.style.display = "none";
+        if (dot) dot.hidden = false;
+      };
+      img.onerror = () => {
+        img.hidden = true;
+        wrap.classList.remove("has-logo");
+        if (fallback) fallback.style.display = "";
+        if (dot) dot.hidden = true;
+      };
+      img.src = clean;
+    }
+
+    document.querySelectorAll('[data-logo="toch"]').forEach((el) => bindCardLogo(el, MEDIA.tochLogo));
+    document.querySelectorAll('[data-logo="osat"]').forEach((el) => bindCardLogo(el, MEDIA.osatLogo));
+
+    // Optional wide banner image
+    const bannerPath = (MEDIA.bannerUrl || "").trim();
+    if (bannerPath) {
+      const banner = document.getElementById("hero-banner-img");
+      banner.onload = () => { banner.hidden = false; };
+      banner.onerror = () => { banner.hidden = true; };
+      banner.src = bannerPath;
+    }
+
+    // Share / Copy button
+    const shareBtn = document.getElementById("share-btn");
+    shareBtn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Toc H Batch of 2004 — 22-Year Reunion",
+            url: window.location.href
+          });
+          return;
+        } catch {
+          return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        shareBtn.textContent = "Link copied!";
+      } catch {
+        shareBtn.textContent = "Press & hold URL bar to copy";
+      }
+      setTimeout(() => { shareBtn.textContent = "Share / Copy page link"; }, 2200);
+    });
+  </script>
+</body>
+</html>
