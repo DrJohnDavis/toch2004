@@ -728,5 +728,206 @@
       setTimeout(() => { shareBtn.textContent = "Share / Copy page link"; }, 2200);
     });
   </script>
+
+
+
+<!-- Toc H Anthem (paste right before </body>) -->
+<style>
+  .anthem-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .anthem-btn {
+    width: 100%;
+    padding: 0;
+    border: 1.5px solid var(--border, #e5dccb);
+    border-radius: 16px;
+    background: var(--card, #ffffff);
+    box-shadow: var(--shadow, 0 6px 20px rgba(31, 41, 55, 0.08));
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: var(--text, #1f2937);
+    display: block;
+    transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .anthem-btn:hover {
+    border-color: var(--gold, #b88933);
+    box-shadow: 0 8px 22px rgba(31, 41, 55, 0.11);
+  }
+
+  .anthem-btn:active {
+    transform: scale(0.99);
+  }
+
+  .anthem-btn.is-playing {
+    border-color: var(--accent, #1e3a5f);
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.18);
+  }
+
+  .anthem-btn:focus-visible {
+    outline: 2px solid var(--accent, #1e3a5f);
+    outline-offset: 2px;
+  }
+
+  .anthem-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .anthem-bar {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    background: var(--card, #ffffff);
+  }
+
+  .anthem-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent, #1e3a5f);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+
+  .anthem-btn.is-playing .anthem-icon {
+    background: var(--gold, #b88933);
+  }
+
+  .anthem-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .anthem-title {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .anthem-status {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted, #5c5346);
+    margin-top: 2px;
+  }
+
+  .anthem-progress-track {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #efe6d5;
+  }
+
+  .anthem-progress-fill {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent, #1e3a5f), var(--gold, #b88933));
+    transition: width 0.2s linear;
+  }
+</style>
+
+<section id="anthem-section" class="anthem-section" aria-label="Toc H Anthem" hidden>
+  <button id="anthem-toggle" class="anthem-btn" type="button" aria-pressed="false">
+    <img class="anthem-img" src="images/toch-anthem.jpg" alt="Toc H Anthem — tap to play or pause" />
+    <span class="anthem-bar">
+      <span class="anthem-icon" aria-hidden="true">
+        <svg id="anthem-play-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:block;">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg id="anthem-pause-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+        </svg>
+      </span>
+      <span class="anthem-text">
+        <span class="anthem-title">Toc H Anthem</span>
+        <span id="anthem-status" class="anthem-status">Tap to play</span>
+      </span>
+    </span>
+    <span class="anthem-progress-track" aria-hidden="true">
+      <span id="anthem-progress-fill" class="anthem-progress-fill"></span>
+    </span>
+  </button>
+  <audio id="anthem-audio" src="toch-anthem.mp3" preload="metadata"></audio>
+</section>
+
+<script>
+  (() => {
+    const section = document.getElementById("anthem-section");
+    const container = document.querySelector(".container");
+    const btn = document.getElementById("anthem-toggle");
+    const audio = document.getElementById("anthem-audio");
+    const status = document.getElementById("anthem-status");
+    const playIcon = document.getElementById("anthem-play-icon");
+    const pauseIcon = document.getElementById("anthem-pause-icon");
+    const progressFill = document.getElementById("anthem-progress-fill");
+
+    // Move inside .container so body's flex row layout doesn't place it sideways
+    if (container) {
+      container.appendChild(section);
+    }
+    section.hidden = false;
+
+    function setPlayingUI(playing) {
+      btn.classList.toggle("is-playing", playing);
+      btn.setAttribute("aria-pressed", String(playing));
+      playIcon.style.display = playing ? "none" : "block";
+      pauseIcon.style.display = playing ? "block" : "none";
+      status.textContent = playing ? "Playing \u2022 Tap to pause" : "Tap to play";
+    }
+
+    btn.addEventListener("click", async () => {
+      if (audio.paused || audio.ended) {
+        try {
+          await audio.play();
+        } catch {
+          status.textContent = "Couldn't play toch-anthem.mp3";
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", () => setPlayingUI(true));
+    audio.addEventListener("pause", () => {
+      if (!audio.ended) {
+        setPlayingUI(false);
+        if (audio.currentTime > 0) {
+          status.textContent = "Paused \u2022 Tap to resume";
+        }
+      }
+    });
+    audio.addEventListener("ended", () => {
+      setPlayingUI(false);
+      progressFill.style.width = "0%";
+    });
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration > 0) {
+        const pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+        progressFill.style.width = pct + "%";
+      }
+    });
+    audio.addEventListener("error", () => {
+      setPlayingUI(false);
+      status.textContent = "Audio file not found (toch-anthem.mp3)";
+    });
+  })();
+</script>
+
+  
+
+  
 </body>
 </html>
