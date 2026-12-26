@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toc H Batch of 2004 — 22-Year Reunion</title>
   <link rel="icon" type="image/png" href="images/toch-logo.png" />
-  <meta name="description" content="Photos, WhatsApp group, alumni links, and official pages for the Toc H Public School Batch of 2004 Reunion at Cochin Gymkhana Club." />
+  <meta name="description" content="Photos, WhatsApp group, live Google Meet link, alumni links, and official pages for the Toc H Public School Batch of 2004 Reunion at Cochin Gymkhana Club." />
   <meta property="og:title" content="Toc H Batch of 2004 — 22-Year Reunion" />
-  <meta property="og:description" content="Reunion albums, WhatsApp group, Batch 2004 & OSAT alumni links — 27 Dec 2026, Cochin Gymkhana Club, Kochi." />
+  <meta property="og:description" content="Reunion live link, albums, WhatsApp group, Batch 2004 & OSAT alumni links — 27 Dec 2026, Cochin Gymkhana Club, Kochi." />
   <meta property="og:type" content="website" />
-  <!-- Optional: upload images/og-preview.jpg (1200x630) and replace the domain/repo below if yours differs -->
+  <!-- Optional: upload images/og-preview.jpg (1200x630) or change this to images/reunion-banner.jpg -->
   <meta property="og:image" content="https://drjohndavis.github.io/toch2004/images/og-preview.jpg" />
   <style>
     :root {
@@ -20,6 +20,8 @@
       --accent: #1e3a5f;
       --gold: #b88933;
       --border: #e5dccb;
+      --meet-dark: #00832d;
+      --meet-light: #00ac47;
       --shadow: 0 6px 20px rgba(31, 41, 55, 0.08);
     }
 
@@ -123,14 +125,19 @@
       color: #cdd8e6;
     }
 
+    .banner-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .hero-banner {
       width: 100%;
-      max-height: 190px;
-      object-fit: cover;
+      height: auto;
+      display: block;
       border-radius: 16px;
       border: 1px solid var(--border);
       box-shadow: 0 4px 14px rgba(31, 41, 55, 0.06);
-      display: block;
     }
 
     section {
@@ -178,6 +185,36 @@
       pointer-events: none;
     }
 
+    .meet-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f1fbf4 100%);
+      border: 1.5px solid var(--meet-light);
+      box-shadow: 0 5px 16px rgba(0, 131, 45, 0.1);
+    }
+
+    .meet-card:hover {
+      border-color: var(--meet-dark);
+      box-shadow: 0 8px 22px rgba(0, 131, 45, 0.16);
+    }
+
+    .meet-url {
+      font-size: 0.76rem;
+      color: var(--meet-dark);
+      font-weight: 600;
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .join-pill {
+      background: var(--meet-dark);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
     .icon-wrap {
       width: 46px;
       height: 46px;
@@ -218,6 +255,7 @@
     }
 
     /* Brand tile backgrounds */
+    .bg-meet      { background: linear-gradient(135deg, var(--meet-dark) 0%, var(--meet-light) 100%); }
     .bg-gphotos   { background: #ffffff; border: 1px solid #e5e7eb; }
     .bg-kwikpic   { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
     .bg-whatsapp  { background: #25d366; }
@@ -319,7 +357,24 @@
       <p class="meta">27 December 2026 &bull; Cochin Gymkhana Club, Kochi</p>
     </header>
 
-    <img id="hero-banner-img" class="hero-banner" alt="Toc H Batch of 2004 Reunion" hidden />
+    <!-- BANNER & LIVE GOOGLE MEET -->
+    <section class="banner-group" aria-labelledby="sec-live">
+      <img id="hero-banner-img" class="hero-banner" alt="Toc H Batch of 2004 Reunion Banner" hidden />
+
+      <a id="link-meet" class="link-card meet-card" href="https://meet.google.com/gbv-ydnp-mfg" target="_blank" rel="noopener noreferrer">
+        <div class="icon-wrap bg-meet" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5l4 4v-11l-4 4z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div id="sec-live" class="card-title">TOC-H 2004 BATCH REUNION LIVE</div>
+          <div class="card-desc">Sunday, 27 Dec &middot; 11 AM &ndash; 2 PM IST</div>
+          <div class="meet-url">meet.google.com/gbv-ydnp-mfg</div>
+        </div>
+        <span class="join-pill">Join</span>
+      </a>
+    </section>
 
     <!-- SECTION 1: REUNION HUB -->
     <section aria-labelledby="sec-reunion">
@@ -568,10 +623,10 @@
 
     // 2. Local image filenames inside your GitHub "images/" folder (lowercase, no spaces).
     const MEDIA = {
-      tochLogo:    "images/toch-logo.png", // Header crest + Toc H Official Website card
-      osatLogo:    "images/osat-logo.png", // OSAT Instagram & Facebook cards
-      kwikpicLogo: "",                     // Optional: "images/kwikpic-logo.png"
-      bannerUrl:   ""                      // Optional: "images/reunion-banner.jpg"
+      tochLogo:    "images/toch-logo.png",      // Header crest + Toc H Official Website card
+      osatLogo:    "images/osat-logo.png",      // OSAT Instagram & Facebook cards
+      kwikpicLogo: "",                          // Optional: "images/kwikpic-logo.png"
+      bannerUrl:   "images/reunion-banner.jpg"  // Uncropped full-aspect banner above Google Meet
     };
 
     // Wire up Reunion Hub cards (won't overwrite an existing HTML href if LINKS entry is blank)
@@ -641,7 +696,7 @@
     document.querySelectorAll('[data-logo="osat"]').forEach((el) => bindCardLogo(el, MEDIA.osatLogo));
     document.querySelectorAll('[data-logo="kwikpic"]').forEach((el) => bindCardLogo(el, MEDIA.kwikpicLogo));
 
-    // Optional wide banner image
+    // Full-height uncropped banner image
     const bannerPath = (MEDIA.bannerUrl || "").trim();
     if (bannerPath) {
       const banner = document.getElementById("hero-banner-img");
